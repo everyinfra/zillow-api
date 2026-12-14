@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Zillow data with Python or curl. You can search homes by city or ZIP code, read a home's details and Zestimate, and list real estate agents in a state. You need one EveryInfra API key. You do not need a Zillow account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Zillow API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+This repo reads public Zillow data with Python or curl. You can search homes by city or ZIP code, read a home's details and Zestimate, and list real estate agents in a state. You need one EveryInfra API key. You do not need a Zillow account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Zillow API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -22,7 +22,7 @@ python main.py agents TX --out agents.csv
 - For `search`, pass a city, area or ZIP text (for example Austin, TX). For `zip`, pass a five-digit US ZIP code. For `agents`, pass a two-letter state code (for example TX).
 - For `home`, pass a homedetails link or a full address. The `url` from a `search` result works.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -60,7 +60,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_mcp>
 
 ### Price
 
@@ -72,8 +72,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `agents` | $1.39 |
 
 - Billing is per call, about $0.0014 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
-- Prices for the 1 other Zillow capability are on the platform page: <https://everyinfra.com/en/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_pricing>
+- Prices for the 1 other Zillow capability are on the platform page: <https://everyinfra.com/en/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -91,7 +91,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `area_sqft` | Interior area in square feet (1 square meter is about 10.76 square feet). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/zillow-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+All parameters and fields: <https://everyinfra.com/en/zillow-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_fields_search>
 
 #### `property_detail` (property details)
 
@@ -109,7 +109,7 @@ All parameters and fields: <https://everyinfra.com/en/zillow-api/search?utm_sour
 | `text` | Body text with HTML removed, returned in full and never cut short (on a few platforms the list results themselves carry only an excerpt; the platform's field notes say so). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/zillow-api/property_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+All parameters and fields: <https://everyinfra.com/en/zillow-api/property_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_fields_property_detail>
 
 #### `zip_search` (ZIP code search)
 
@@ -125,7 +125,7 @@ All parameters and fields: <https://everyinfra.com/en/zillow-api/property_detail
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `zestimate` | Home value estimated by Zillow's valuation model. **Not a sale price or a listing price**. |
 
-All parameters and fields: <https://everyinfra.com/en/zillow-api/zip_search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+All parameters and fields: <https://everyinfra.com/en/zillow-api/zip_search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_fields_zip_search>
 
 #### `agents` (agents)
 
@@ -148,7 +148,7 @@ All parameters and fields: <https://everyinfra.com/en/zillow-api/zip_search?utm_
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `rating_scale` | Maximum of rating in the same row: 5 for five-star scales, 10 for ten-point scales. |
 
-All parameters and fields: <https://everyinfra.com/en/zillow-api/agents?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+All parameters and fields: <https://everyinfra.com/en/zillow-api/agents?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_fields_agents>
 
 ### FAQ
 
@@ -158,11 +158,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_faq>
 
 **Can I connect the Zillow API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_faq>.
 
 **What legal points apply when I use Zillow data?**
 
@@ -178,7 +178,7 @@ The EveryInfra Zillow API has 5 capabilities:
 - property details
 - agents
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=en_faq>
 
 ### Tested
 
@@ -193,7 +193,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Zillow 公开数据：按城市或邮编搜房源，读房源详情和估价，查某个州的房产经纪人。只需一把 EveryInfra API Key，不用 Zillow 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Zillow 共 5 个能力：<https://everyinfra.com/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+本仓库用 Python 或 curl 读 Zillow 公开数据：按城市或邮编搜房源，读房源详情和估价，查某个州的房产经纪人。只需一把 EveryInfra API Key，不用 Zillow 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Zillow 共 5 个能力：<https://everyinfra.com/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -211,7 +211,7 @@ python main.py agents TX --out agents.csv
 - `search` 传城市、地区或邮编文本（如 Austin, TX）；`zip` 传五位美国邮编；`agents` 传州的两位缩写（如 TX）。
 - `home` 传 homedetails 房源链接或完整地址，可用 `search` 结果里的 `url`。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -249,7 +249,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -261,8 +261,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 房产经纪人 | `agents` | $1.39 |
 
 - 按调用次数计费，每次约 $0.0014；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
-- Zillow 其他 1 个能力的单价见平台页 <https://everyinfra.com/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_pricing>
+- Zillow 其他 1 个能力的单价见平台页 <https://everyinfra.com/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -280,7 +280,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `area_sqft` | 室内面积，单位平方英尺（1 平方米 ≈ 10.76 平方英尺）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/zillow-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+完整参数和字段：<https://everyinfra.com/zillow-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_fields_search>
 
 #### `property_detail`（房源详情）
 
@@ -298,7 +298,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `text` | 正文内容，已去除 HTML 标签，全文返回、不截断（个别平台的列表结果本身只有摘要，以该平台的字段说明为准）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/zillow-api/property_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+完整参数和字段：<https://everyinfra.com/zillow-api/property_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_fields_property_detail>
 
 #### `zip_search`（邮编房源搜索）
 
@@ -314,7 +314,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `zestimate` | Zillow 估价模型给出的房屋估值。 |
 
-完整参数和字段：<https://everyinfra.com/zillow-api/zip_search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+完整参数和字段：<https://everyinfra.com/zillow-api/zip_search?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_fields_zip_search>
 
 #### `agents`（房产经纪人）
 
@@ -337,7 +337,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `rating_scale` | 上一列 `rating` 的满分。 |
 
-完整参数和字段：<https://everyinfra.com/zillow-api/agents?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+完整参数和字段：<https://everyinfra.com/zillow-api/agents?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_fields_agents>
 
 ### 常见问题
 
@@ -347,11 +347,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_faq>
 
 **能把 Zillow 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_faq>。
 
 **用 Zillow 数据要注意哪些合规问题？**
 
@@ -359,7 +359,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Zillow 的哪些数据？**
 
-Zillow 有 5 个能力：关键词搜索、邮编房源搜索、主页或对象详情、房源详情、房产经纪人。每个能力的参数和返回字段见平台页 <https://everyinfra.com/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api>
+Zillow 有 5 个能力：关键词搜索、邮编房源搜索、主页或对象详情、房源详情、房产经纪人。每个能力的参数和返回字段见平台页 <https://everyinfra.com/zillow-api?utm_source=github&utm_medium=example_repo&utm_campaign=zillow-api&utm_content=zh_faq>
 
 ### 实测记录
 
